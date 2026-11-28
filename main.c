@@ -1223,12 +1223,19 @@ int main()
 				}
 				/* Dialogo da terceira fase */
 
+				if (fase4 == 1 && dialogo == 0 && playerY >= 625 && playerX <= 1000) { 	
+						dialogo = 6;
+						segurando = 0;
+					
+				}
+
 				/* Dialogo da cena final */
 				if (fase6 == 1 && dialogoFase6Mostrado == 0 && dialogo == 0) {
 					dialogoFase6Mostrado = 1;
 					segurando = 0;
 					dialogo = 5;
 					tempoDialogo = al_get_time();
+					
 				}
 			}	/* Dialogo da cena final */
 
@@ -1635,7 +1642,7 @@ int main()
 		al_draw_scaled_bitmap(morte, 0, 0, al_get_bitmap_width(morte), al_get_bitmap_height(morte), 0 - cameraX, 0, 1671, 941, 0);
 		al_draw_filled_rectangle(500, 750, 1150, 900, al_map_rgba(255, 0, 0, 0));
 	}
-	if (telaMorte ==2 && mouse == 1 && evento.mouse.x >= 500 && evento.mouse.x <= 1150 && evento.mouse.y >= 750 && evento.mouse.y <= 900) {
+	if (telaMorte == 1  && mouse == 1 && evento.mouse.x >= 500 && evento.mouse.x <= 1150 && evento.mouse.y >= 750 && evento.mouse.y <= 900) {
 		fase1 = 1;
 		telaMorte = 0;
 
@@ -1685,6 +1692,10 @@ int main()
 		if (dialogo == 5) {
 			al_draw_multiline_text(fonte, al_map_rgb(255, 255, 0), 120, 825, 1240, 40, 0, "Hmm, por que sera que a maca sempre e puxada para baixo? Sera que existe algum tipo de forca a puxando?");
 		}
+		if (dialogo == 6) {
+			al_draw_multiline_text(fonte, al_map_rgb(255, 255, 0), 120, 825, 1240, 40, 0, "(aperte R para voltar para cima)");
+			dialogo = 0;
+		}
 	}
 	if (mostrarTelaFim == 1) {
 		fase6 = 0;
@@ -1695,8 +1706,27 @@ int main()
 	if (mostrarTelaFim == 1 && mouse == 1 && evento.mouse.x >= 500 && evento.mouse.x <= 1000 && evento.mouse.y >= 650 && evento.mouse.y <= 780) {
 		mostrarTelaFim = 0;
 		fase0 = 1;
+		fase1 = 0;
 		perso = 1;
 		playerX = 100;
+		playerY = 530;
+
+
+
+		menosUM = 0;
+		REDdano = 70;
+		vidas = 3;
+
+		inimigo1Ativo = 1;
+		inimigo2Ativo = 1;
+		inimigo3Ativo = 1;
+		inimigo4Ativo = 1;
+
+
+		inimigoX = 1300;
+		inimigoX2 = -500;
+		inimigoX3 = -1500;
+		inimigoX4 = 4000;
 	}
 	if (mostrarTelaFim == 1 && mouse == 1 && evento.mouse.x >= 500 && evento.mouse.x <= 1000 && evento.mouse.y >= 810 && evento.mouse.y <= 960) {
 		rodando = 0;
